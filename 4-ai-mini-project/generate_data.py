@@ -1,3 +1,8 @@
+import os, subprocess, sys
+
+if not os.path.exists("data/attractions.csv"):
+    os.makedirs("data", exist_ok=True)
+    subprocess.run([sys.executable, "generate_data.py"], check=True)
 """Creates data/attractions.csv with synthetic attractions (names are clearly fake)."""
 import os
 import random
