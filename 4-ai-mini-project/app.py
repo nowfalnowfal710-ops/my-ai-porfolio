@@ -18,6 +18,11 @@ MAX_ATTEMPTS = 3
 MAX_CANDIDATES = 40
 REQUIRED_COLUMNS = ["place_id", "city", "attraction", "type", "entry_fee", "visit_hours", "open_days"]
 SAMPLE_PATH = os.path.join("data", "attractions.csv")
+def ensure_sample_data():
+    """Create data/attractions.csv on first run (e.g. fresh Streamlit Cloud deploy)."""
+    if not os.path.exists(SAMPLE_PATH):
+        import subprocess, sys
+        subprocess.run([sys.executable, "generate_data.py"], check=True)
 
 ITINERARY_PROMPT = """You are a careful travel-itinerary assistant.
 Plan a {days}-day trip to {city}. Traveller interests: {interests}.
